@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mermaid → PNG / SVG</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mermaid → PNG / SVG</h1>
+      <span id="status"></span>
+    </header>
+
+    <main>
+      <section class="pane">
+        <label class="pane-label" for="code">Mermaid code</label>
+        <textarea id="code" spellcheck="false">graph TD
+    A[Start] --> B{Works?}
+    B -- Yes --> C[Ship it]
+    B -- No --> D[Fix it]
+    D --> B</textarea>
+
+        <div class="controls">
+          <label for="padding">Padding</label>
+          <input id="padding" type="range" min="0" max="200" step="1" value="16" />
+          <output id="padding-value">16px</output>
+          <span class="download-label">Download</span>
+          <button id="download-png" disabled>PNG</button>
+          <button id="download-svg" class="secondary" disabled>SVG</button>
+        </div>
+      </section>
+
+      <section class="pane">
+        <span class="pane-label">Preview</span>
+        <div id="preview">
+          <img id="image" alt="" hidden />
+          <pre id="error" hidden></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
